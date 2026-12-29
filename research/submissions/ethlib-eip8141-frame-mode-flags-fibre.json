@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-8141 frame mode and flags exact fibre at EthLib@e01e5968: codes 0-3 and flags below 8 read back uniquely (formal)",
+  "claim": "At EthLib@e01e5968, FrameMode.ofCode? reads back every mode code, a number reads as a mode exactly when it is that mode's code, and it reads as no mode exactly from 4 on; every mode code is below 4 and the code map is injective. FrameFlags.ofNat? reads back every flags value, a number reads as given flags exactly when it is below 8 and equals their toNat, and it reads as no flags exactly from 8 on; every flags value is below 8 and toNat is injective. The approval scope holds exactly when toNat mod 4 is nonzero, the atomic batch bit exactly from 4 on, approvePayment exactly when toNat is odd, and approveExecution exactly when the second bit of toNat is set. Zero self-defined constants appear in the statement.",
+  "novelty": "The merged frame-decoder taxonomy PR #1056 was at EthLib@7e6e4b91, where unknownMode fired from 5 and reservedFlags from 16. At the pinned EthLib@e01e5968 the mode table has four codes (0-3) and the flags are below 8, so those thresholds no longer describe the pinned definitions. No open or merged PR title in the 2026-12-29 harvest of 6578 pq-evm-blueprints PRs cites the SOUNDNESS.md frame-mode or flags rule, and none states this exact fibre: both inverse maps, both sharp rejection thresholds, both injectivities, and the three flag bits read off toNat. Upstream EthLib defines the code table and flag layout without this combined exact inverse characterization in the pinned Types module.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints PR #1056 frame decoding exact first-failure taxonomy at EthLib@7e6e4b91",
+      "relationship": "Merged decoder taxonomy at the older pin, with unknownMode from 5 and reservedFlags from 16; the pinned mode and flags ranges differ, and it does not state the inverse fibre or bit read-offs proved here."
+    },
+    {
+      "reference": "ethereum/EthLib@e01e59681bcd8bafc31f57d379922995829e2a2c EthLib/Execution/FrameTransactions/Types.lean",
+      "relationship": "Pinned definitions of FrameMode.code, FrameMode.ofCode?, FrameFlags.toNat, FrameFlags.ofNat? and FrameFlags.hasApprovalScope characterized here."
+    }
+  ],
+  "research_direction": "IV-H exact EthLib EIP-8141 frame invariants: mode and flags code fibre, upstream-ready for EthLib frame transaction proofs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Execution/FrameTransactions/Types.lean",
+        "title": "EthLib FrameTransactions.Types at e01e5968",
+        "relationship": "Pinned mode code table and flag bit layout characterized here.",
+        "priority_evidence": "The EthLib definitions predate this work; only the exact fibre characterization is claimed.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Harvested 2026-12-29: all 6578 pq-evm-blueprints PR titles against research (738 open, 1697 merged, 4143 closed); 56 SOUNDNESS.md line citations found in titles, none for the frame mode or flags rule. Live policy pin checked in .open-math/open-policy.json: EthLib@e01e5968, not the older 102cfcdc or 7e6e4b91 pins. The earlier builder-registration taxonomy candidate was discarded after finding open PR #1890 covering it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-eip8141-frame-mode-flags-fibre.json",
+    "reproduce": "Run the hosted preflight on the PR, then the Policy v7 Lean check on research/submissions/ethlib-eip8141-frame-mode-flags-fibre.json; the artifact imports only EthLib.Execution.FrameTransactions.Types and proves FrameModeFlagsFibre.result with no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0f39143Bb82222487Fb36413B01D227cBBE10C39",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original statement and proof written for Francis244 with AI assistance; live pin, PR-title harvest and duplication checks done 2026-12-29."
+  },
+  "limitations": "Characterizes the mode and flags code maps only; it does not characterize the full frame decoder, static frame validity rules, or approval semantics beyond the scope bit read-off."
+}
